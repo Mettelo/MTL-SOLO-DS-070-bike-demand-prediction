@@ -17,6 +17,12 @@ You will deliver a focused, reproducible prototype or analysis, not a production
 1. **[UCI Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset)** — Select Download and extract hour.csv and Readme.txt; use hourly file only, not day.csv. Dataset describes Capital Bikeshare 2011–2012.
    - Rights: CC BY 4.0; credit Hadi Fanaee-T, DOI 10.24432/C5W894.
 
+### Direct access and exact file selection
+
+- **[UCI Bike Sharing ZIP](https://archive.ics.uci.edu/static/public/275/bike%2Bsharing%2Bdataset.zip)** — Extract hour.csv and Readme.txt; ignore day.csv.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
 **What to look for:** dteday, hr, cnt target; workingday, holiday, weekday, season, month; past cnt only when available at forecast issue; casual and registered components sum to target and must be excluded; check missing hours.
 
 **Scope:** UCI Bike Sharing hour.csv, 2011–2012, chronological 60/20/20 split by timestamp; target total rentals cnt at an hour; forecast one hour ahead using calendar known in advance plus past rentals only; optional observed weather as explicitly retrospective scenario, not core forecast.
@@ -38,6 +44,10 @@ Keep original files locally, document exact acquisition details and confirm righ
 3. **Build and analyse:** Train one regression model (e.g. random forest/gradient boosting), fit preprocessing on training only, select settings on validation. Clip negative forecasts to zero under declared policy for both methods if needed.
 4. **Evaluate and validate:** Score held-out rows on identical timestamps; report MAE/RMSE, high-demand MAE using training-derived 90th percentile, coverage; graph one test week and examine five errors.
 5. **Recommend and hand over:** Recommend a monitored trial/rework; old aggregate historical data cannot prove current or station-specific demand.
+
+**Recommended path:** Default: all available hourly 2011–2012 observations, chronological 60/20/20, one-hour-ahead using known calendar only (optional past rentals separately).
+
+For exact software actions and first working example, follow the [Practical implementation walkthrough](project/PRACTICAL_WALKTHROUGH.md). **First successful checkpoint:** One valid hourly timestamp is constructed, duplicate/missing-hour profile obtained, and target leakage columns casual and registered are explicitly excluded.
 
 **Tools:** Python, pandas, scikit-learn, matplotlib/Jupyter optional; no cloud, paid data or weather API.
 

@@ -13,6 +13,28 @@ Read [README](../README.md), [business case](BUSINESS_CONTEXT.md) and [brief](PR
 
 Open actual files, compare headers to publisher notes, record grain/units and observed row counts in [source manifest](../data/metadata/SOURCE_MANIFEST.md). **Checkpoint:** Open hour.csv, create timestamp from dteday and hr, verify cnt and identify leaking component columns.
 
+### Direct access and exact file selection
+
+- **[UCI Bike Sharing ZIP](https://archive.ics.uci.edu/static/public/275/bike%2Bsharing%2Bdataset.zip)** — Extract hour.csv and Readme.txt; ignore day.csv.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
+## Practical tool instructions
+
+### Recommended starting choice
+Default: all available hourly 2011–2012 observations, chronological 60/20/20, one-hour-ahead using known calendar only (optional past rentals separately).
+
+### First five practical steps
+1. Install `pip install pandas scikit-learn matplotlib`. Open hour.csv with pandas; print shape and dtypes, build timestamp with `pd.to_datetime(df['dteday']) + pd.to_timedelta(df['hr'],unit='h')`. Sort, check duplicates, count missing calendar hours but do not assume absent hours have zero rentals.
+2. Create 60/20/20 chronological boundaries over unique timestamps; record exact dates and label splits. Features: hr, weekday, holiday, workingday, month, season, year (known calendar). Exclude instant, casual, registered, cnt, contemporaneous observed weather, and future values. If adding lags, use timestamp join for exact prior hour only and document availability assumptions.
+3. Build baseline median cnt by training weekday/hour (fallback training median); map validation/test keys, never recompute from test outcomes. Train a single random forest regressor or similar on training; tune one/two settings only using validation MAE; freeze model. Clip negatives with declared rule if applicable.
+4. Predict same eligible test timestamps for both methods; calculate MAE, RMSE and high-demand MAE using threshold from train 90th percentile. Plot a full test week with actual and both forecasts, clearly show gaps. Verify five baseline median predictions from training data.
+5. Export forecast table, metrics, plotted week and error review; discuss historical dataset scope and why system-level rental count cannot prescribe station redistribution.
+
+**Stop-and-check:** One valid hourly timestamp is constructed, duplicate/missing-hour profile obtained, and target leakage columns casual and registered are explicitly excluded.
+
+[Dedicated walkthrough](PRACTICAL_WALKTHROUGH.md).
+
 ## Day 1–2 — Discovery
 
 Sort timestamps and detect missing/duplicate hours; use real hourly offset not next available row. Freeze chronological boundaries 60/20/20 (no test tuning).

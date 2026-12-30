@@ -30,3 +30,6 @@ submission/              # completed evidence index
 config/time_split.json; evaluation/forecasts.csv: timestamp,actual_cnt,baseline_cnt,model_cnt,eligible,reason; outputs/metrics.csv, outputs/forecast_week.png.
 
 Use clear relative paths and preserve data licensing. Add files as you implement; placeholders are not completed work.
+
+
+The master also contains `project/PRACTICAL_WALKTHROUGH.md`, the recommended implementation pathway.
