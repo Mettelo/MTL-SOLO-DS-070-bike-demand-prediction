@@ -1,0 +1,6 @@
+test_id,test_name,procedure,expected,actual,status,evidence_path,remediation_retest
+"T1","Time split","Check chronological ordering and no overlapping timestamps.","Train before validation before test; no test tuning.","","NOT RUN","",""
+"T2","Leakage","Inspect input columns and five lag timestamps.","No casual/registered/current target/future weather; lags known before target.","","NOT RUN","",""
+"T3","Missing-hour fixture","Check gap and duplicate treatment with labelled fixture.","No next-row substitution for exact hour; explicit exclusions.","","NOT RUN","",""
+"T4","Metrics check","Independently calculate five errors and baseline median.","MAE/RMSE and baseline agree at declared tolerance.","","NOT RUN","",""
+"T5","Rerun","Repeat frozen split/model seed.","Same row IDs and metrics within tolerance.","","NOT RUN","",""

@@ -1,0 +1,14 @@
+# Data acquisition — MTL-SOLO-DS-070
+
+1. **[UCI Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset)** — Select Download and extract hour.csv and Readme.txt; use hourly file only, not day.csv. Dataset describes Capital Bikeshare 2011–2012.
+   - Rights: CC BY 4.0; credit Hadi Fanaee-T, DOI 10.24432/C5W894.
+
+## Data grain and expected fields
+dteday, hr, cnt target; workingday, holiday, weekday, season, month; past cnt only when available at forecast issue; casual and registered components sum to target and must be excluded; check missing hours.
+
+UCI Bike Sharing hour.csv, 2011–2012, chronological 60/20/20 split by timestamp; target total rentals cnt at an hour; forecast one hour ahead using calendar known in advance plus past rentals only; optional observed weather as explicitly retrospective scenario, not core forecast.
+
+## Capture provenance
+Save local original files without altering them. Record exact downloaded URL, date, edition, SHA-256 (e.g. `sha256sum filename` or Windows `Get-FileHash filename -Algorithm SHA256`), size, record count, licence, attribution and observed column mapping in [manifest](metadata/SOURCE_MANIFEST.md). No raw data bundled with this challenge; provider-listed download navigation has been checked but binaries/schema not executed. Prefer links and acquisition instructions over redistributing third-party records. If any source terms or version differ, document and resolve before publishing.
+
+See [first steps](../project/GETTING_STARTED.md).
