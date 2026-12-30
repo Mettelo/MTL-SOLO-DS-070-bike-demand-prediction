@@ -14,6 +14,13 @@ You will deliver a focused, reproducible prototype or analysis, not a production
 
 ## 2. Start here: get the data
 
+**Download first:** [Data download and access guide](data/DOWNLOAD_GUIDE.md) — direct file links, alternate publisher routes, exact file choices, large-file handling and first data check.
+
+- [UCI Bike Sharing ZIP](https://archive.ics.uci.edu/static/public/275/bike%2Bsharing%2Bdataset.zip)
+- [UCI dataset card](https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset)
+
+
+
 1. **[UCI Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset)** — Select Download and extract hour.csv and Readme.txt; use hourly file only, not day.csv. Dataset describes Capital Bikeshare 2011–2012.
    - Rights: CC BY 4.0; credit Hadi Fanaee-T, DOI 10.24432/C5W894.
 

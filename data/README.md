@@ -1,5 +1,8 @@
 # Data acquisition — MTL-SOLO-DS-070
 
+**Start with [Download and access guide](DOWNLOAD_GUIDE.md).** It contains direct/alternative source links and the data readiness gate.
+
+
 1. **[UCI Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset)** — Select Download and extract hour.csv and Readme.txt; use hourly file only, not day.csv. Dataset describes Capital Bikeshare 2011–2012.
    - Rights: CC BY 4.0; credit Hadi Fanaee-T, DOI 10.24432/C5W894.
 
